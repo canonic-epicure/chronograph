@@ -1,0 +1,12 @@
+# for the git-hosted packages, pnpm matches the `allowBuilds` key only by the exact resolved id
+# (tarball url with the commit hash), so these need to be updated when the branch moves
+allowBuilds:
+  # postinstall script only prints the funding banner
+  core-js: false
+  typedoc@https://codeload.github.com/bryntum/typedoc/tar.gz/31462de794f3f0760c8fa17a442eabae99e4c750: true
+  typescript@https://codeload.github.com/bryntum/TypeScript/tar.gz/b538fc36e97afc930b9c4044337becd824e79aae: true
+
+# `siesta-lite` depends on the git fork of `esm`, which can not be built on the modern Node
+# (its dev dependencies include native module, failing to compile)
+overrides:
+  siesta-lite>esm: ^3.2.25
